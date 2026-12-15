@@ -1,0 +1,45 @@
+# PC-Surveyor DEM 参数知识库
+# 规则来源：middleware/advisor.py 中 _dem_recommendation
+# 硬约束：KnowledgeBase.recommend_dem(...)["params"] 必须与重构前逐位一致
+version: "0.1.0"
+kind: dem_parameter_knowledge
+description_en: >
+  DEM resolution knowledge: base resolution is 2.5x point spacing, with
+  terrain-specific low/high ranges.
+description_zh: >
+  DEM 分辨率知识：基础分辨率为点间距的 2.5 倍，按地形给低/高范围。
+
+formula:
+  base_resolution_multiplier: 2.5
+  clamp: {min: 0.3, max: 10.0}
+  rounding: 1
+
+range_rules:
+  - id: DEM-RANGE-FLAT
+    when: {terrain_type: "平坦"}
+    range_multipliers: {low: 0.6, high: 1.2}
+    low_floor: 0.3
+    provenance: {source: "point spacing × 2.5; flat-terrain range calibration"}
+    rationale: "平坦地形可用更细分辨率"
+    rationale_en: "Flat terrain permits a finer resolution."
+  - id: DEM-RANGE-GENTLE-URBAN
+    when: {terrain_type_in: ["缓坡/丘陵", "城区（含建筑）"]}
+    range_multipliers: {low: 0.8, high: 1.5}
+    low_floor: 0.5
+    provenance: {source: "point spacing × 2.5; gentle/urban range calibration"}
+    rationale: "缓坡与城区：中等分辨率范围"
+    rationale_en: "Gentle slope and urban: medium resolution range."
+  - id: DEM-RANGE-DEFAULT
+    when: {terrain_type: "*"}
+    range_multipliers: {low: 1.0, high: 2.0}
+    low_floor: 1.0
+    provenance: {source: "point spacing × 2.5; rolling/steep default range"}
+    rationale: "起伏/陡峭地形：较粗分辨率范围"
+    rationale_en: "Rolling/steep terrain: coarser resolution range."
+
+dem_type:
+  urban: "DEM（地面点）"
+  default: "DEM（全点或地面点）"
+dem_type_en:
+  urban: "DEM (ground points)"
+  default: "DEM (all points or ground points)"

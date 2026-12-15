@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PC-Surveyor Knowledge Base rule (v0.1)",
+  "version": "0.1.0",
+  "type": "object",
+  "required": ["id", "when", "then", "provenance", "rationale"],
+  "properties": {
+    "id": {"type": "string", "description": "Stable rule ID, e.g. CSF-CORR-DENSITY-LOW"},
+    "when": {
+      "type": "object",
+      "description": "Conditions. terrain_type exact or '*'; terrain_type_in list; *_lt/_lte/_gt/_gte numeric bounds.",
+      "additionalProperties": true
+    },
+    "then": {
+      "type": "object",
+      "description": "Actions applied in this order: multiply, decrement, floor, set.",
+      "properties": {
+        "multiply": {"type": "object", "additionalProperties": {"type": "number"}},
+        "decrement": {"type": "object", "additionalProperties": {"type": "number"}},
+        "floor": {"type": "object", "additionalProperties": {"type": "number"}},
+        "set": {"type": "object", "additionalProperties": {"type": "number"}}
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Where this rule comes from (source, experiment, note).",
+      "additionalProperties": true
+    },
+    "rationale": {"type": "string", "description": "Human-readable rationale (Chinese is used by the local terminal)."},
+    "rationale_en": {"type": "string", "description": "English rationale for papers/reports."},
+    "terrain_name_en": {"type": "string", "description": "English label for the terrain type (paper/report)."}
+  }
+}

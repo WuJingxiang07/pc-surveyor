@@ -1,0 +1,102 @@
+# PC-Surveyor CSF 参数知识库
+# 规则来源：middleware/advisor.py 中 _csf_recommendation 的 PDAL CSF 校准逻辑
+# 硬约束：KnowledgeBase.recommend_csf(...)["params"] 必须与重构前逐位一致
+version: "0.1.0"
+kind: csf_parameter_knowledge
+description: >
+  CSF parameter-selection knowledge. Base values and correction factors are
+  calibrated from ISPRS WG III/3, Alameda County, and synthetic-data PDAL CSF
+  grid searches.
+description_zh: >
+  CSF 地面滤波参数选择知识。基值与修正系数来自 ISPRS WG III/3、
+  Alameda County 与合成数据的 PDAL CSF 网格搜索校准。
+
+base_rules:
+  - id: CSF-BASE-FLAT
+    when: {terrain_type: "平坦"}
+    terrain_name_en: "flat"
+    then: {cloth_resolution: 0.5, class_threshold: 0.2, rigidness: 3}
+    provenance: {source: "ISPRS + Alameda + synthetic grid search", note: "PDAL CSF calibrated base"}
+    rationale: "平坦地形：细布料网格 + 严格分类"
+    rationale_en: "Flat terrain: fine cloth grid with strict classification."
+  - id: CSF-BASE-GENTLE
+    when: {terrain_type: "缓坡/丘陵"}
+    terrain_name_en: "gentle slope / hills"
+    then: {cloth_resolution: 1.0, class_threshold: 0.3, rigidness: 2}
+    provenance: {source: "ISPRS + Alameda + synthetic grid search", note: "PDAL CSF calibrated base"}
+    rationale: "缓坡/丘陵：中等布料网格，中等刚性"
+    rationale_en: "Gentle slope/hills: medium cloth grid and medium rigidity."
+  - id: CSF-BASE-ROLLING
+    when: {terrain_type: "起伏山区"}
+    terrain_name_en: "rolling terrain"
+    then: {cloth_resolution: 1.0, class_threshold: 0.5, rigidness: 1}
+    provenance: {source: "ISPRS + Alameda + synthetic grid search", note: "PDAL CSF calibrated base"}
+    rationale: "起伏山区：软布料贴合地形，放宽分类阈值"
+    rationale_en: "Rolling terrain: soft cloth to follow terrain, relaxed classification threshold."
+  - id: CSF-BASE-STEEP
+    when: {terrain_type: "陡峭山地"}
+    terrain_name_en: "steep mountain"
+    then: {cloth_resolution: 1.5, class_threshold: 0.5, rigidness: 1}
+    provenance: {source: "ISPRS + Alameda + synthetic grid search", note: "PDAL CSF calibrated base"}
+    rationale: "陡峭山地：粗布料避免布料撕裂，软刚性"
+    rationale_en: "Steep mountain: coarse cloth to avoid tearing, low rigidity."
+  - id: CSF-BASE-URBAN
+    when: {terrain_type: "城区（含建筑）"}
+    terrain_name_en: "urban (with buildings)"
+    then: {cloth_resolution: 0.5, class_threshold: 0.2, rigidness: 3}
+    provenance: {source: "ISPRS + Alameda + synthetic grid search", note: "PDAL CSF calibrated base"}
+    rationale: "城区：细网格捕捉地面细节，严格分类抑制建筑误分"
+    rationale_en: "Urban: fine grid to capture ground detail, strict classification to suppress building false positives."
+  - id: CSF-BASE-DEFAULT
+    when: {terrain_type: "*"}
+    terrain_name_en: "unknown terrain (default)"
+    then: {cloth_resolution: 1.0, class_threshold: 0.5, rigidness: 2}
+    provenance: {source: "PDAL CSF default fallback", note: "conservative fallback for unknown terrain"}
+    rationale: "未知地形：保守默认值"
+    rationale_en: "Unknown terrain: conservative fallback."
+
+correction_rules:
+  - id: CSF-CORR-DENSITY-VERY-LOW
+    when: {density_lt: 0.5}
+    then:
+      multiply: {cloth_resolution: 1.8, class_threshold: 1.3}
+      decrement: {rigidness: 1}
+      floor: {rigidness: 1}
+    provenance: {source: "PDAL CSF calibration; ISPRS rural low-density cases"}
+    rationale: "极稀疏点云（<0.5 pts/m²）：增大布料网格与阈值，降低刚性"
+    rationale_en: "Very sparse point cloud (<0.5 pts/m²): coarser cloth and larger threshold, lower rigidity."
+  - id: CSF-CORR-DENSITY-LOW
+    when: {density_gte: 0.5, density_lt: 1.0}
+    then:
+      multiply: {cloth_resolution: 1.3, class_threshold: 1.1}
+    provenance: {source: "PDAL CSF calibration; ISPRS rural low-density cases"}
+    rationale: "稀疏点云（0.5–1 pts/m²）：适度增大布料网格与阈值"
+    rationale_en: "Sparse point cloud (0.5–1 pts/m²): moderately coarser cloth and larger threshold."
+  - id: CSF-CORR-DENSITY-HIGH
+    when: {density_gt: 10.0}
+    then:
+      multiply: {cloth_resolution: 0.8}
+    provenance: {source: "PDAL CSF calibration; high-density urban cases"}
+    rationale: "高密度点云（>10 pts/m²）：细化布料网格以捕捉细节"
+    rationale_en: "High-density point cloud (>10 pts/m²): finer cloth grid to capture detail."
+  - id: CSF-CORR-ROUGHNESS-EXTREME
+    when: {roughness_gt: 2.0}
+    then:
+      multiply: {cloth_resolution: 1.2}
+      decrement: {rigidness: 1}
+      floor: {rigidness: 1}
+    provenance: {source: "PDAL CSF slope post-processing calibration"}
+    rationale: "极端粗糙地表（如密林）：增大布料网格，软刚性更贴合"
+    rationale_en: "Extremely rough surface (e.g., dense forest): coarser cloth and lower rigidity."
+  - id: CSF-CORR-ZRANGE-LARGE
+    when: {z_range_gt: 200.0}
+    then:
+      multiply: {class_threshold: 1.3}
+    provenance: {source: "large-relief scenario calibration"}
+    rationale: "大高差（>200m）：放宽分类阈值以覆盖地形包络"
+    rationale_en: "Large relief (>200 m): relax classification threshold to cover the terrain envelope."
+
+postprocess:
+  clamp_round:
+    cloth_resolution: {min: 0.3, max: 5.0, digits: 1}
+    class_threshold: {min: 0.1, max: 2.0, digits: 1}

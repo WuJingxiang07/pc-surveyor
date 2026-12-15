@@ -1,0 +1,39 @@
+# 工具能力注册表（v0.1，文档性；不参与参数推荐）
+# 来源：README.md 与 tools/ / middleware/ 的工具定义
+version: "0.1.0"
+kind: tool_registry
+
+layers:
+  execution:
+    - las_info
+    - las_convert
+    - transform_crs
+    - ground_filter
+    - ground_filter_pdal
+    - generate_dem
+    - decimate_random
+    - decimate_voxel
+    - merge_point_clouds
+    - remove_outliers_sor
+    - validate_output
+    - compute_stats
+  middleware:
+    - analyze_data_quality
+    - estimate_point_spacing
+    - analyze_terrain_advanced
+    - recommend_pipeline_params
+    - evaluate_ground_filter
+    - check_dem_quality
+    - generate_quality_report
+    - compare_point_clouds
+  memory:
+    - record_failure
+    - check_previous_failures
+    - get_memory_summary
+    - learn_from_failures
+    - recommend_pipeline_params_with_feedback
+    - get_correction_table
+
+notes:
+  - "Tool names follow the code; this registry is documentation and a seed for a future KG."
+  - "Parameter knowledge lives in csf_rules.yaml / dem_rules.yaml."

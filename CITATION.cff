@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "PC-Surveyor"
+abstract: "LLM-agent framework for contract-aware reliability boundary analysis in point cloud ground filtering."
+authors:
+  - family-names: Wu
+    given-names: Jingxiang
+  - family-names: Tang
+    given-names: Xiaoyan
+repository-code: "https://github.com/WuJingxiang07/pc-surveyor"
+license: MIT
+year: 2026

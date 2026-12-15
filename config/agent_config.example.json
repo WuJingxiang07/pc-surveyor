@@ -1,0 +1,10 @@
+{
+  "default_model": "deepseek-v4-flash",
+  "default_base_url": "https://api.deepseek.com/v1",
+  "default_mode": "single",
+  "default_scenario": "S3",
+  "gate_mode": "review",
+  "cross_run_memory": false,
+  "default_output_root": "data/runs",
+  "ui_style": "plain"
+}

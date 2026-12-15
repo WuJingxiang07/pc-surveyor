@@ -1,0 +1,81 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# API Keys / local config
+_keys.txt
+_models.txt
+.env
+.env.*
+
+# Output
+data/runs/*
+data/processed/*
+!data/runs/.gitkeep
+!data/processed/.gitkeep
+
+# Experiments results (large, regenerate)
+experiments/results/*
+!experiments/results/.gitkeep
+experiments/ablation/results/*
+experiments/ablation/.checkpoints/*
+
+# Large data (USGS 3DEP, Alameda)
+data/raw/usgs_3dep/
+data/raw/alameda/
+data/raw/srtm/
+data/raw/alameda_urban_merged.las
+
+# Paper (separate repo/included via link)
+paper/figures/
+paper/*.pdf
+paper/*.docx
+
+# History log
+_history.log
+
+# 本地存档（论文投稿基线，不进仓库）
+_archive/
+
+# 交互终端历史
+.chat_history
+
+# 本地 Agent 配置（示例文件会提交）
+config/agent_config.json
+data/config/
+
+# 本地诊断报告
+doctor_report.txt
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dist package (built, not source)
+dist/PC-Surveyor-v*.zip
+
+# 数据目录(2026-08-17 补:避免 38GB 数据集进 git)
+data/processed/
+data/raw/
+data/runs/
+data/isprs_benchmark/
+data/*.json
+!data/generate_*.py
+
+# 构建产物(整个 dist)
+dist/
+
+# 模型配置(含内部信息)
+_models.txt
+
+# 论文目录(独立仓库)
+paper/
+
+# 示例环境文件需要提交
+!.env.example

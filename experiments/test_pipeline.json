@@ -1,0 +1,1 @@
+{"pipeline":["data/raw/usgs_3dep/FL_Miami_2024_313630_0901.laz",{"type":"filters.csf","resolution":1.0,"threshold":0.5,"rigidness":1},"./data/processed/test_output.las"]}

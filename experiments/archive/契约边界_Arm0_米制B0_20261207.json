@@ -1,0 +1,58 @@
+{
+  "AK_Fairbanks_Arctic_2017_FB17_0001_m.las": {
+    "precision": 0.9385,
+    "recall": 0.9312,
+    "f1": 0.9349,
+    "type1_error": 0.0688,
+    "type2_error": 0.0131,
+    "tp": 291324,
+    "fp": 19077,
+    "fn": 21510,
+    "tn": 1438222,
+    "gt_ground": 312834,
+    "gt_non_ground": 1457299,
+    "n_pred_ground": 856813
+  },
+  "AK_Fairbanks_Arctic_2017_FB17_0002_m.las": {
+    "precision": 0.9388,
+    "recall": 0.995,
+    "f1": 0.9661,
+    "type1_error": 0.005,
+    "type2_error": 0.0202,
+    "tp": 414788,
+    "fp": 27060,
+    "fn": 2070,
+    "tn": 1309353,
+    "gt_ground": 416858,
+    "gt_non_ground": 1336413,
+    "n_pred_ground": 1253129
+  },
+  "CO_CameronPeak_2021_w2945n1475_m.las": {
+    "precision": 0.9919,
+    "recall": 0.9919,
+    "f1": 0.9919,
+    "type1_error": 0.0081,
+    "type2_error": 0.5562,
+    "tp": 1237417,
+    "fp": 10089,
+    "fn": 10135,
+    "tn": 8049,
+    "gt_ground": 1247552,
+    "gt_non_ground": 18138,
+    "n_pred_ground": 2029912
+  },
+  "FL_Miami_2024_313630_0901_m.las": {
+    "precision": 0.9996,
+    "recall": 1.0,
+    "f1": 0.9998,
+    "type1_error": 0.0,
+    "type2_error": 1.0,
+    "tp": 123571,
+    "fp": 49,
+    "fn": 0,
+    "tn": 0,
+    "gt_ground": 123571,
+    "gt_non_ground": 49,
+    "n_pred_ground": 143761
+  }
+}

@@ -1,0 +1,26 @@
+# 质量门控规则（v0.1，文档性；不参与参数推荐）
+# 来源：middleware/quality.py 的 check_dem_quality 阈值
+version: "0.1.0"
+kind: quality_rules
+
+dem:
+  hole_ratio:
+    warning_gt: 0.05
+    error_gt: 0.20
+    messages:
+      warning: "存在少量空洞({pct:.1f}%)，可考虑插值填补"
+      error: "空洞率过高({pct:.1f}%)，建议减小分辨率或改进插值"
+  elevation_range:
+    fail_if_lt: 0.01
+    fail_if_gt: 5000
+    messages:
+      too_small: "高程范围极小，可能生成失败"
+      too_large: "高程范围极大(>5000m)，可能存在异常值"
+  grade:
+    needs_processing_if_issues_gte: 2
+    good_if_issues_eq: 1
+    excellent_if_issues_eq: 0
+
+notes:
+  - "Used by middleware/quality.py:check_dem_quality. If the KB is unavailable, the same defaults are used inline."
+  - "Run python -m knowledge._quality_check to verify the threshold branches."
